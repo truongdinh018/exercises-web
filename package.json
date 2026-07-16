@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "deploy:pages": "npm run build && cp dist/index.html dist/404.html",
     "translate": "node scripts/translate-to-vi.mjs",
     "translate:finish": "python3 scripts/offline-finish-vi.py",
     "translate:pr53": "python3 scripts/import-pr53-vi.py",

@@ -5,7 +5,7 @@ let cachedExercises: Exercise[] | null = null;
 
 async function loadExercises(): Promise<Exercise[]> {
   if (cachedExercises) return cachedExercises;
-  const response = await fetch('/generated/exercises.slim.json');
+  const response = await fetch(`${import.meta.env.BASE_URL}generated/exercises.slim.json`);
   if (!response.ok) {
     throw new Error('Không thể tải dữ liệu bài tập');
   }
@@ -67,7 +67,14 @@ export function filterExercises(exercises: Exercise[], filters: ExerciseFilters)
   });
 }
 
+const DATASET_CDN = 'https://cdn.jsdelivr.net/gh/truongdinh018/exercises-dataset@main/';
+
 export function getMediaUrl(relativePath: string | null): string | null {
   if (!relativePath) return null;
-  return `/dataset/${relativePath.replace(/^\//, '')}`;
+  const clean = relativePath.replace(/^\//, '');
+  // Production (GitHub Pages): load GIFs/images from dataset CDN
+  if (import.meta.env.PROD) {
+    return `${DATASET_CDN}${clean}`;
+  }
+  return `${import.meta.env.BASE_URL}dataset/${clean}`;
 }
