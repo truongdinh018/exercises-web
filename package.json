@@ -1,0 +1,37 @@
+{
+  "name": "exercises-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "translate": "node scripts/translate-to-vi.mjs",
+    "translate:finish": "python3 scripts/offline-finish-vi.py",
+    "translate:pr53": "python3 scripts/import-pr53-vi.py",
+    "translate:steps": "node scripts/translate-steps-hybrid.mjs",
+    "merge": "node scripts/merge-vi-into-dataset.mjs",
+    "normalize:names": "python3 scripts/normalize-exercise-names-vi.py",
+    "data:build": "npm run translate:pr53 && npm run normalize:names && npm run merge",
+    "data:refresh": "npm run translate:pr53 && npm run normalize:names && npm run merge"
+  },
+  "dependencies": {
+    "@types/react-window": "^1.8.8",
+    "@vitalets/google-translate-api": "^9.2.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1",
+    "react-window": "^2.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "oxlint": "^1.71.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1"
+  }
+}

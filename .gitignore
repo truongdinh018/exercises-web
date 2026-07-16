@@ -1,0 +1,23 @@
+# Local translation / merge workspace (root only)
+/generated/
+!/generated/.gitkeep
+
+# Dataset symlink / local clone (media GIFs live in exercises-dataset)
+/public/dataset
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.*
+
+# OS / editor / cache
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+.vite/
